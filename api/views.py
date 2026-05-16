@@ -2,6 +2,9 @@ from rest_framework import viewsets
 from rest_framework.response import Response
 from .models import Producto
 from .serializers import ProductoSerializer
+from rest_framework.generics import CreateAPIView
+from .models import Contacto
+from .serializers import ContactoSerializer
 
 class ProductoViewSet(viewsets.ModelViewSet):
     """
@@ -17,5 +20,15 @@ class ProductoViewSet(viewsets.ModelViewSet):
         categoria = self.request.query_params.get('categoria', None)
         if categoria is not None:
             queryset = queryset.filter(categoria=categoria)
-        return queryset
+        return queryset 
+    
+class ContactoCreateView(CreateAPIView):
+    """
+    Endpoint público para recibir y almacenar el formulario de contacto.
+    """
+    # Especificamos el conjunto de datos base donde operará la vista
+    queryset = Contacto.objects.all()
+    
+    # Vinculamos el serializador encargado de validar los datos entrantes (nombre, correo, mensaje)
+    serializer_class = ContactoSerializer
 

@@ -87,4 +87,25 @@ python manage.py runserver
 ##  Proyectos Relacionados
 - tienda-frontend: Interfaz de usuario desarrollada en React + Vite.
 
+---
+## 6. Evidencias de Funcionamiento 📑
+A continuación se presentan las capturas de pantalla que comprueban el correcto diseño, codificación y persistencia de los servicios web conectados a la base de datos PostgreSQL:
+
+### A. Persistencia en Base de Datos (Panel de Administración)
+Muestra los 8 productos iniciales (4 muebles y 4 artesanías) registrados con éxito en la base de datos.
+![Panel de Administración de Django](img_README/Django_1.png)
+
+### B. Catálogo Expuesto en Formato JSON (Endpoint API REST)
+Comprobación del endpoint público respondiendo exitosamente en formato estructurado JSON.
+![Endpoint de Productos JSON](img_README/Django_2.png)
+
+### C. Procesamiento de Formulario de Contacto (Endpoint POST)
+Comprobación del endpoint de contacto recibiendo datos desde el cliente y persistiendo el mensaje de forma exitosa en la base de datos (Retorna HTTP 201 Created).
+![Endpoint de Contacto POST](img_README/api_contacto.png)
+
+### D. Procesamiento de Formulario de Contacto (Endpoint POST)
+Comprobación del endpoint de contacto recibiendo datos desde el cliente y persistiendo el mensaje de forma exitosa en la base de datos (Retorna HTTP 201 Created).
+![Endpoint de Contacto POST](img_README/api_contacto_usuario.png)
+
+
 

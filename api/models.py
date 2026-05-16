@@ -23,3 +23,22 @@ class Producto(models.Model):
         verbose_name = "Producto"
         verbose_name_plural = "Productos"
 
+class Contacto(models.Model):
+    # Campo de texto para el nombre del remitente con un límite de 100 caracteres
+    nombre = models.CharField(max_length=100)
+    
+    # Campo validado automáticamente por Django para asegurar una estructura de correo electrónico válida
+    correo = models.EmailField()
+    
+    # Campo de texto corto opcional para identificar el motivo del mensaje
+    asunto = models.CharField(max_length=150, blank=True, null=True)
+    
+    # Campo de texto largo y libre para almacenar el mensaje completo enviado por el usuario
+    mensaje = models.TextField()
+    
+    # Registra de forma automática el día y la hora exacta en que se recibe el formulario
+    fecha_envio = models.DateTimeField(auto_now_add=True)
+
+    # Método para representar el registro con un texto descriptivo en el panel de administración
+    def __str__(self):
+        return f"Mensaje de {self.nombre} - {self.correo}"
