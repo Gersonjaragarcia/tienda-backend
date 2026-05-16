@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.conf import settings
 class Producto(models.Model):
     # Opciones para el campo categoría
     CATEGORIAS = [
@@ -24,6 +24,9 @@ class Producto(models.Model):
         verbose_name_plural = "Productos"
 
 class Contacto(models.Model):
+    # Relación opcional con el usuario registrado en el sistema (permite nulos si es un usuario anónimo)
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, blank=True, null=True, related_name='mensajes_contacto')
+
     # Campo de texto para el nombre del remitente con un límite de 100 caracteres
     nombre = models.CharField(max_length=100)
     
@@ -41,4 +44,4 @@ class Contacto(models.Model):
 
     # Método para representar el registro con un texto descriptivo en el panel de administración
     def __str__(self):
-        return f"Mensaje de {self.nombre} - {self.correo}"
+        return f"Mensaje de {self.nombre} - {self.correo} (Usuario: {self.usuario})"

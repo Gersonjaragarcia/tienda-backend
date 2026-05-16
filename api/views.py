@@ -26,6 +26,16 @@ class ContactoCreateView(CreateAPIView):
     """
     Endpoint público para recibir y almacenar el formulario de contacto.
     """
+    
+    queryset = Contacto.objects.all()
+    serializer_class = ContactoSerializer
+
+    def perform_create(self, serializer):
+        # Si el usuario ya está autenticado en la plataforma, vincula su cuenta al registro
+        if self.request.user.is_authenticated:
+            serializer.save(usuario=self.request.user)
+        else:
+            serializer.save()
     # Especificamos el conjunto de datos base donde operará la vista
     queryset = Contacto.objects.all()
     
